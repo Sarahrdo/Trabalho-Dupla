@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrições da Vocação</title>
+</head>
+<body>
+    <h1>Inscrições da Vocação</h1>
+    <p>As inscrições para a vocação estão abertas! Se você tem interesse em participar, por favor preencha o formulário abaixo:</p>
+
+        <label for="name">Nome:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="Data de nascimento">Data de nascimento:</label><br>
+        <input type="date" id="birthDate" name="birthDate" required><br><br>
+        
+
+        <label for="schoolName">Nome da escola:</label><br>
+        <input type="text" id="schoolName" name="schoolName" required><br><br>
+
+         <label for="Serie escolar">Serie escolar:</label><br>
+        <input type="text" id="schoolName" name="schoolName" required><br><br>
+
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="phone">Telefone:</label><br>
+        <input type="tel" id="phone" name="phone"><br><br>
+
+        <button onclick="Confirma ()">Enviar</button>
+
+    <script>
+        // Verificar limite de idade
+        document.getElementById('form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Impede o envio do formulário para validação
+            const birthDate = new Date(document.getElementById('birthDate').value);
+            const today = new Date();
+
+            //Calcula a idade considerando o mês e o dia de nascimento
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDifference = today.getMonth() - birthDate.getMonth();
+            if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            //Limpa classes anteriores
+            removeValidationClasses();
+
+            // Verifica se a idade é menor que 14 anos
+            if (age < 14) {
+                alert("Desculpe, você é menor de 14 anos,espere completar idade para fazer o Curso.");
+                document.getElementById('birthDate').classList.add('invalid');
+                
+                alert("Você é maior de 18 anos, pode fazer os cursos de PPT ou Mentoria. Entre em contato para mais informações!");
+            }else if (age >= 14 && age < 18) {
+                alert("Idade acessivevel para o curso!");
+            }
+        });
+    </script>
+    
+</body>
+</html>
